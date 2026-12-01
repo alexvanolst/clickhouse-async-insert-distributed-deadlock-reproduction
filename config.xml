@@ -1,0 +1,9 @@
+<clickhouse>
+    <async_insert_threads>1</async_insert_threads>
+    <remote_servers>
+        <c>
+            <shard><replica><host>ch1</host><port>9000</port></replica></shard>
+            <shard><replica><host>ch2</host><port>9000</port></replica></shard>
+        </c>
+    </remote_servers>
+</clickhouse>
