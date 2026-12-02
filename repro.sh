@@ -10,7 +10,7 @@ case $mode in
     fix-background) seconds=40; settings=${settings/distributed_foreground_insert=1/distributed_foreground_insert=0} ;;
     *) echo "Usage: $0 [bug|fix-sync-receiver|fix-no-wait|fix-background]" >&2; exit 2 ;;
 esac
-image=clickhouse/clickhouse-server:26.8.51.4
+image=${IMAGE:-clickhouse/clickhouse-server:26.8.51.4}
 run="aidd_$(date -u +%Y%m%dT%H%M%SZ)_$$"
 results="results/$run"
 mkdir -p "$results"

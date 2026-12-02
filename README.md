@@ -2,8 +2,9 @@
 
 ## Showing the bug
 
-On **ClickHouse 26.8.51.4**, async inserts into Distributed tables can make both
-shards' flush workers wait for each other.
+On **ClickHouse 26.8.51.4** and **26.11.7.10** (latest at the time of writing),
+async inserts into Distributed tables can make both shards' flush workers wait
+for each other.
 
 A worker sends rows to the other shard and waits for that INSERT to finish.
 The receiving shard buffers those rows as another async insert, which needs a
@@ -42,6 +43,12 @@ receiving user also defaults to `async_insert=1` in this version.
 `Wait for async insert timeout (120000 ms) exceeded`. Some rows can flush when
 a timeout breaks a wait, followed by another stall. The run lasts 140 seconds
 to capture the timeout. No artificial delays or timeout overrides are used.
+
+The script uses 26.8.51.4 by default. To test another version, set `IMAGE`:
+
+```bash
+IMAGE=clickhouse/clickhouse-server:26.11.7.10 ./repro.sh bug
+```
 
 ## Avoiding the deadlock
 
